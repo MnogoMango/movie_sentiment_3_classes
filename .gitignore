@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Source datasets are downloaded separately and are not versioned.
+data/raw/

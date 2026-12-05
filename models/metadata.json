@@ -1,0 +1,117 @@
+{
+  "created_at": "2026-12-05T08:31:46.010913+00:00",
+  "model_name": "tfidf_logistic_regression_3class_ru",
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "label_map": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "selected_class_weight": "balanced",
+  "selection_metric": "validation_macro_f1",
+  "pipeline": "Pipeline(steps=[('tfidf',\n                 TfidfVectorizer(max_features=100000, min_df=2,\n                                 ngram_range=(1, 2), sublinear_tf=True)),\n                ('classifier',\n                 LogisticRegression(class_weight='balanced', max_iter=1000,\n                                    random_state=42))])",
+  "data": {
+    "source": "yeshpanovrustem/100k_movie_reviews_from_kz",
+    "config": "pc",
+    "language": "ru",
+    "rows_after_preprocessing": {
+      "train": 77015,
+      "validation": 10403,
+      "test": 9323
+    },
+    "sha256": {
+      "train": "c749cfd841f995259be122135d1c9c5da530c4de07b27e43c016a547524c32da",
+      "validation": "ecd03e961597e3df087884bc08c34f5b60a010ddb0f687550db727e1ad0863ae",
+      "test": "c5ca9a8ddf21995cc33bab64b4d8467af632a86dcda95f26a4557548ae03bf1f"
+    }
+  },
+  "validation_candidates": [
+    {
+      "weight": 1,
+      "accuracy": 0.9075266749975969,
+      "macro_f1": 0.6453477601646366,
+      "neutral_f1": 0.11203319502074689
+    },
+    {
+      "weight": 2,
+      "accuracy": 0.9073344227626646,
+      "macro_f1": 0.6821785764559399,
+      "neutral_f1": 0.22146507666098808
+    },
+    {
+      "weight": 4,
+      "accuracy": 0.9025281168893589,
+      "macro_f1": 0.7131817387844318,
+      "neutral_f1": 0.3173431734317343
+    },
+    {
+      "weight": 8,
+      "accuracy": 0.8917619917331538,
+      "macro_f1": 0.7146493460596418,
+      "neutral_f1": 0.33302836230558097
+    },
+    {
+      "weight": "balanced",
+      "accuracy": 0.8813803710468134,
+      "macro_f1": 0.7170897449022714,
+      "neutral_f1": 0.3446676970633694
+    }
+  ],
+  "metrics": {
+    "validation": {
+      "accuracy": 0.8813803710468134,
+      "macro_f1": 0.7170897449022714,
+      "neutral_f1": 0.3446676970633694
+    },
+    "test": {
+      "accuracy": 0.8797597339912046,
+      "macro_f1": 0.7228449481105698,
+      "neutral_f1": 0.3596638655462185
+    },
+    "test_classification_report": {
+      "negative": {
+        "precision": 0.8709070380127963,
+        "recall": 0.8835433371515846,
+        "f1-score": 0.8771796815769523,
+        "support": 2619.0
+      },
+      "neutral": {
+        "precision": 0.27471116816431324,
+        "recall": 0.5206812652068127,
+        "f1-score": 0.3596638655462185,
+        "support": 411.0
+      },
+      "positive": {
+        "precision": 0.9638185833191778,
+        "recall": 0.9016367392340696,
+        "f1-score": 0.9316912972085386,
+        "support": 6293.0
+      },
+      "accuracy": 0.8797597339912046,
+      "macro avg": {
+        "precision": 0.7031455964987625,
+        "recall": 0.768620447197489,
+        "f1-score": 0.7228449481105698,
+        "support": 9323.0
+      },
+      "weighted avg": {
+        "precision": 0.9073390719187635,
+        "recall": 0.8797597339912046,
+        "f1-score": 0.891160438498645,
+        "support": 9323.0
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "artifact_sha256": "bb725e4ef12ec24c3abffd4f656c1d058385584ea21909664bc2b43e4a2ed033",
+  "round_trip_verified": true
+}
