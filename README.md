@@ -154,9 +154,101 @@
 
 ---
 
-## 6. Деплой и контейнеризация
+## 6. Запуск
 
+## Локальный запуск на macOS и Linux
 
+Требования: Python 3.12, Git. Команды выполняются в терминале.
+
+### 1. Скачать проект
+
+```bash
+git clone https://github.com/MnogoMango/movie_sentiment_3_classes.git
+cd movie_sentiment_3_classes
+```
+
+### 2. Создать окружение и установить зависимости
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r api/requirements.txt
+```
+
+На Ubuntu/Debian при ошибке создания окружения может потребоваться пакет:
+
+```bash
+sudo apt install python3.12-venv
+```
+
+### 3. Запустить сервер
+
+Из корневой папки проекта:
+
+```bash
+.venv/bin/python -m uvicorn api.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Готовая модель включена в репозиторий. Повторное обучение не требуется.
+
+### 4. Проверить работу
+
+- Интерфейс API: http://127.0.0.1:8000/docs
+- Проверка модели: http://127.0.0.1:8000/health
+
+В `/docs` откройте `POST /v1/classify`, нажмите **Try it out** и отправьте:
+
+```json
+{
+  "text": "Отличный фильм, рекомендую!"
+}
+```
+
+Поле `label` в ответе: `NEGATIVE`, `NEUTRAL` или `POSITIVE`.
+
+Остановка сервера: **Ctrl+C**. Для повторного запуска выполните команду из шага 3.
+
+## Windows PowerShell
+
+### 1. Скачать проект
+
+```powershell
+git clone https://github.com/MnogoMango/movie_sentiment_3_classes.git
+cd movie_sentiment_3_classes
+```
+
+### 2. Создать окружение и установить зависимости
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\api\requirements.txt
+```
+
+### 3. Запустить сервер
+
+Из корневой папки проекта:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Готовая модель включена в репозиторий. Повторное обучение не требуется.
+
+### 4. Проверить работу
+
+- Интерфейс API: http://127.0.0.1:8000/docs
+- Проверка модели: http://127.0.0.1:8000/health
+
+В `/docs` откройте `POST /v1/classify`, нажмите **Try it out** и отправьте:
+
+```json
+{
+  "text": "Отличный фильм, рекомендую!"
+}
+```
+
+Поле `label` в ответе: `NEGATIVE`, `NEUTRAL` или `POSITIVE`.
+
+Остановка сервера: **Ctrl+C**. Для повторного запуска выполните команду из шага 3.
 
 ---
 
